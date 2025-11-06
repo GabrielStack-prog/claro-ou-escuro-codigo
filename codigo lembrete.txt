@@ -1,0 +1,44 @@
+// --- 1. VARIÁVEIS CONST (COISAS FIXAS) ---
+
+// [Constante 1] O BODY: O corpo inteiro do site.
+// Por que const? Porque o elemento <body> é FIXO. Não vamos substituí-lo.
+const body = document.body;
+
+// [Constante 2] O BOTÃO: Onde clicamos.
+// Por que const? A referência ao botão é FIXA.
+const toggleBtn = document.getElementById('toggle-btn');
+
+
+// --- 2. VARIÁVEL LET (COISA QUE MUDA) ---
+
+// [Variável 3] O ESTADO: Guarda se o tema é 'claro' ou 'escuro'.
+// Por que let? Porque o valor inicial 'claro' VAI MUDAR para 'escuro', e vice-versa.
+let temaAtual = 'claro'; 
+
+
+// --- 3. AÇÃO: O que acontece quando clica ---
+
+toggleBtn.addEventListener('click', () => {
+    
+    // VERIFICAÇÃO (usando a variável let temaAtual):
+    if (temaAtual === 'claro') {
+        
+        // 1. Muda o VALOR (reatribuição de let):
+        temaAtual = 'escuro'; 
+        
+        // 2. Aplica o visual (usando a const body):
+        body.classList.add('dark-mode'); // Adiciona a classe CSS
+        toggleBtn.textContent = 'Mudar para Claro';
+        
+    } else { // Se o temaAtual for 'escuro'
+        
+        // 1. Muda o VALOR (reatribuição de let):
+        temaAtual = 'claro'; 
+        
+        // 2. Aplica o visual (usando a const body):
+        body.classList.remove('dark-mode'); // Remove a classe CSS
+        toggleBtn.textContent = 'Mudar para Escuro';
+    }
+    
+    console.log(`O tema atual agora é: ${temaAtual}`);
+});
